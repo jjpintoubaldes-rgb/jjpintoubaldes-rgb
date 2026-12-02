@@ -35,8 +35,8 @@ jobs:
             -e SPRING_DATA_MONGODB_HOST=127.0.0.1 \
             -e SPRING_DATA_MONGODB_PORT="$port" \
             -e SPRING_DATA_MONGODB_DATABASE=userdb_test \
-            -v "$PWD/backend/crud-application:/app" -w /app \
-            maven:3.9-eclipse-temurin-17 mvn -B clean test
+            -v "$PWD/backend/crud-application:/src:ro" -w /app \
+            maven:3.9-eclipse-temurin-17 sh -c 'cp -a /src/. /app/ && mvn -B clean test'
       - name: Validar Docker Compose
         run: docker compose -p practica5 config --quiet
 
